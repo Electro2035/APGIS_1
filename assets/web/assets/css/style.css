@@ -1,0 +1,217 @@
+/* --- Reset & Base --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-body);
+    color: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* --- Layout Utility --- */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.section { padding: 80px 0; }
+.text-center { text-align: center; }
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 6px rgba(47, 128, 237, 0.2);
+}
+
+.btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
+
+/* --- COMPONENT: Header --- */
+.main-header {
+    background: var(--bg-white);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--secondary-color); }
+
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { font-weight: 500; color: var(--secondary-color); }
+.nav-links a:hover { color: var(--primary-color); }
+
+/* --- COMPONENT: Hero --- */
+.hero-section {
+    padding: 100px 0 60px;
+    background: 
+            linear-gradient(to bottom, rgba(200, 230, 255, 0.7), rgba(235, 245, 255, 0.9)),
+            url('../images/hero-bg.jpg') no-repeat center center/cover;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-content p { 
+    font-size: 1.125rem; 
+    margin-bottom: 30px; 
+    max-width: 600px; 
+    margin-left: auto; 
+    margin-right: auto; 
+}
+
+/* --- COMPONENT: Features (Cards) --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.feature-card {
+    background: var(--bg-white);
+    padding: 30px;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+
+.icon-box {
+    width: 50px; height: 50px;
+    background: #EBF3FF; /* Light Blue */
+    color: var(--primary-color);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 { color: var(--secondary-color); margin-bottom: 10px; }
+
+/* --- COMPONENT: Map Preview (Mockup UI) --- */
+.map-preview-section { background: var(--bg-white); }
+
+.mockup-container {
+    position: relative;
+    background: #E5E7EB; 
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    height: 600px;
+    box-shadow: var(--shadow-lg);
+    border: 8px solid white;
+}
+
+/* BARU: Style untuk Iframe Google Maps */
+.mockup-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    /* Filter warna agar tidak terlalu mencolok (opsional) */
+    filter: grayscale(30%) contrast(1.1); 
+    display: block;
+}
+
+/* Mimicking the Sidebar in the Image */
+.mockup-sidebar {
+    position: absolute;
+    top: 20px; left: 20px; bottom: 20px;
+    width: 280px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    display: flex; flex-direction: column; gap: 15px;
+    
+    /* PENTING: z-index agar sidebar muncul DI ATAS peta */
+    z-index: 10;
+}
+
+.mockup-search {
+    padding: 10px; border: 1px solid var(--border-color);
+    border-radius: 6px; width: 100%;
+}
+
+.mockup-list-item {
+    display: flex; gap: 10px; align-items: center;
+    padding: 10px; border-radius: 6px;
+}
+
+.mockup-list-item:hover, .mockup-list-item.active { background: #EBF3FF; }
+.mockup-pin { color: var(--primary-color); }
+
+/* Mimicking the Info Card in the Image */
+.mockup-info-card {
+    position: absolute;
+    top: 50%; 
+    right: 5%; /* Posisi awal sedikit lebih ke kanan */
+    transform: translateY(-50%);
+    width: 300px;
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 20; /* Lebih tinggi dari sidebar */
+    
+    /* State Awal: Sembunyi */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efek mantul sedikit (bouncy) */
+}
+
+.mockup-info-card.show {
+    opacity: 1;
+    visibility: visible;
+    right: 15%; /* Geser ke posisi normal */
+}
+
+.mockup-card-img {
+    height: 150px; width: 100%;
+    background: #ccc; border-radius: 8px;
+    margin-bottom: 15px;
+    background-size: cover;
+    background-position: center;
+    background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1000');
+}
+
+/* --- COMPONENT: Footer --- */
+footer {
+    background: var(--secondary-color);
+    color: #94a3b8;
+    padding: 50px 0;
+}
+
+.footer-content {
+    display: flex; justify-content: space-between; align-items: center;
+}
