@@ -120,7 +120,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         
         $.getJSON("<?=base_url()?>assets/provinsi_pt.geojson",function(data){
             var ratIcon = L.icon({
-                iconUrl: '<?=base_url()?>assets/Marker-1.png',
+                iconUrl: '<?=base_url()?>assets/marker-1.png',
                 iconSize: [12,10]
             });
             L.geoJson(data,{
@@ -134,7 +134,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
         $.getJSON("<?=base_url()?>assets/puskesmas.geojson",function(data){
             var ratIcon = L.icon({
-                iconUrl: '<?=base_url()?>assets/Marker-2.png',
+                iconUrl: '<?=base_url()?>assets/marker-2.png',
                 iconSize: [12,10]
             });
             L.geoJson(data,{
@@ -148,7 +148,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
         $.getJSON("<?=base_url()?>assets/rsu.geojson",function(data){
             var ratIcon = L.icon({
-                iconUrl: '<?=base_url()?>assets/Marker-3.png',
+                iconUrl: '<?=base_url()?>assets/marker-3.png',
                 iconSize: [12,10]
             });
             L.geoJson(data,{
@@ -162,7 +162,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
         $.getJSON("<?=base_url()?>assets/poliklinik.geojson",function(data){
             var ratIcon = L.icon({
-                iconUrl: '<?=base_url()?>assets/Marker-4.png',
+                iconUrl: '<?=base_url()?>assets/marker-4.png',
                 iconSize: [12,10]
             });
             L.geoJson(data,{
@@ -182,7 +182,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                         weight: 2
                     };
                 }
-            }).addTo(sungai);
+            }).addTo(sungai);   
          });
 
          $.getJSON("<?=base_url()?>/assets/provinsi_pg.geojson",function(kode){
@@ -246,7 +246,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                 marker.bindPopup(kontenPopup);
                 return marker;
                 }
-            }).addTo(Restoran);
+            }).addTo(map);
         });
     </script> 
 </body>     
