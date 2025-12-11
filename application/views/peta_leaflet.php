@@ -1,6 +1,28 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 ?>
+
+<style>
+    /* Membuat container popup bawaan Leaflet menjadi transparan */
+    .leaflet-popup-content-wrapper {
+        background: transparent !important; /* Hilangkan warna putih bawaan */
+        box-shadow: none !important;        /* Hilangkan bayangan bawaan */
+        padding: 0 !important;
+        border: none !important;
+    }
+
+    /* Menghilangkan margin pada konten popup */
+    .leaflet-popup-content {
+        margin: 0 !important;
+        width: auto !important;
+    }
+
+    /* (Opsional) Menghilangkan panah kecil di bawah popup jika tidak diinginkan */
+    .leaflet-popup-tip-container {
+        display: none;
+    }
+</style>
+
 <body>
 <div class="content">  
     <div id="map" style="width: 100%; height: 530px; color:black;"></div>  
@@ -232,21 +254,65 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         L.geoJson(data, {
             pointToLayer: function(feature, latlng) {
                 var marker = L.marker(latlng, {icon: ratIcon});
+                var kontenPopup = `
+                    <div style="
+                        font-family: 'Roboto', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+                        width: 230px; /* Ukuran lebih kecil */
+                        background: #ffffff;
+                        border-radius: 12px; /* Radius sedikit disesuaikan */
+                        overflow: hidden;
+                        /* Bayangan lebih kuat untuk efek melayang tanpa background belakang */
+                        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+                        margin: 0;">
 
-        var kontenPopup =
-            '<div style="text-align:center; width:220px;">' +
-                '<b>' + feature.properties.NAMOBJ + '</b><br>' +
-                '<div style="width:100%; height:150px; overflow:hidden; border-radius:6px; margin:6px 0;">' +
-                    '<img src="' + feature.properties.FOTO + '" ' +
-                    'style="width:100%; height:100%; object-fit:cover;">' +
-                '</div>' +
-                '<div style="font-size:11px;">' + feature.properties.ALAMAT + '</div>' +
-            '</div>';
+                        <div style="width: 100%; height: 130px; position: relative; background: #f0f0f0;">
+                            <img src="${feature.properties.FOTO}"
+                                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                                alt="Foto Lokasi">
+                        </div>
+
+                        <div style="padding: 10px 12px 12px 12px;">
+
+                            <h2 style="
+                                margin: 0 0 4px 0;
+                                font-size: 16px; /* Font size sedikit diperkecil */
+                                font-weight: 600;
+                                color: #202124;
+                                line-height: 1.3;">
+                                ${feature.properties.NAMOBJ}
+                            </h2>
+
+                            <div style="font-size: 13px; color: #70757a; margin-bottom: 6px;">
+                                <span>${feature.properties.RENTANG_HARGA}</span>
+                            </div>
+
+                            <div style="font-size: 13px; margin-bottom: 8px; display: flex; align-items: center;">
+                                <span style="color: ${feature.properties.JAM_BUKA.toLowerCase().includes('tutup') ? '#d93025' : '#188038'}; font-weight: 500; margin-right: 4px;">
+                                    ${feature.properties.JAM_BUKA.toLowerCase().includes('tutup') ? 'Tutup' : 'Buka'}
+                                </span>
+                                <span style="color: #70757a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                · ${feature.properties.JAM_BUKA}
+                                </span>
+                            </div>
+
+                            <div style="
+                                margin-top: 8px;
+                                padding-top: 8px;
+                                border-top: 1px solid #e8eaed;
+                                font-size: 11px; /* Font size alamat diperkecil */
+                                color: #70757a;
+                                line-height: 1.4;">
+                                📍 ${feature.properties.ALAMAT}
+                            </div>
+
+                        </div>
+                    </div>
+                `;
 
                 marker.bindPopup(kontenPopup);
                 return marker;
-                }
+            }
             }).addTo(map);
-        });
+         });
     </script> 
 </body>     
